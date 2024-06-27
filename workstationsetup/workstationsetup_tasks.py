@@ -296,6 +296,8 @@ class WorkstationSetup(Tasks):
         dependencies["install-gradle"] = Java.install_gradle_get_dependencies(
             ctx, temp_dir, version
         )
+        version = dependencies["version"]
+        
         for _, conn in ctx.configs.connections.items():
             Java.install_gradle(ctx=ctx, conn=conn, dependencies=dependencies, version=version)
         temp_dir.cleanup()

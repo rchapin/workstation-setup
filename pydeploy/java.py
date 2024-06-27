@@ -84,6 +84,7 @@ Add the following to your .bashrc and then add $MAVEN_HOME/bin' to your path
     ) -> None:
         if dependencies is None:
             dependencies = Java.install_gradle_get_dependencies(ctx=ctx, version=version)
+            version = dependencies["version"]
 
         target_parent_dir = "/usr/local"
         target_dir = os.path.join(target_parent_dir, f"gradle-{version}")
@@ -114,6 +115,7 @@ Add the following to your .bashrc and then add $MAVEN_HOME/bin' to your path
         configs = ctx.distro.configs
         if version is None:
             version = str(task_configs["version"])
+        retval["version"] = version
 
         # Get the the gradle versions JSON document and get the details for the version that we want
         # to install.

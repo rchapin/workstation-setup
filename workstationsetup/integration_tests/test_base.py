@@ -594,7 +594,7 @@ class ITBase(unittest.TestCase, ABC):
         self._validate_installed_packages(expected_packages)
 
     def _test_install_docker(self):
-        # We will pass in argumens to override all of the docker daemon.json configs and then
+        # We will pass in arguments to override all of the docker daemon.json configs and then
         # validate the daemon.json after we execute the task.
         args = self.get_test_program_args(
             [
@@ -675,13 +675,18 @@ class ITBase(unittest.TestCase, ABC):
         self._validate_installed_packages(expected_packages)
 
     def _test_install_gradle(self, version: str = None):
-        args = self.get_test_program_args(
-            [
-                "install-gradle",
-                "--version",
-                version,
-            ]
-        )
+        args = None
+        if version != None:
+            args = self.get_test_program_args(
+                [
+                    "install-gradle",
+                    "--version",
+                    version,
+                ]
+            )
+        else:
+            args = self.get_test_program_args(["install-gradle"])
+
         self.setup_sub_test_and_run(args)
         r = self.VAGRANT_BOX_FAB_CONNECTION.run("/usr/local/gradle/bin/gradle -v")
         self._check_fab_result(
