@@ -21,6 +21,7 @@
 #-------------------------------------------------------------------------------
 function export_env_vars {
   set -e
+  clean_env_vars
 
   local override_env_vars=$1
   if [ "$override_env_vars" != "0" ]
@@ -92,6 +93,18 @@ function export_env_vars {
   done
 
   set +e
+}
+
+#---  FUNCTION  ----------------------------------------------------------------
+#          NAME:  clean_env_vars
+#   DESCRIPTION:  Removes any existing env vars with the env var prefix.
+#-------------------------------------------------------------------------------
+function clean_env_vars {
+  for i in `env | grep WS_SETUP_INTTEST`
+  do
+    env_var=$(echo $i | awk -F\= '{print $1}')
+    unset $env_var
+  done
 }
 
 #---  FUNCTION  ----------------------------------------------------------------
@@ -219,6 +232,9 @@ function initialize_vagrant_box {
   # Update the Vagrant file configs to add the proper forwarded port
   sed -i '/^end/d' Vagrantfile
   # TODO, clean this up with a heredoc
+  # Add the following to specify the version of the box
+  # config.vm.box_version = "20180907.0.0"
+  #
   echo "  config.vm.network \"forwarded_port\", guest: 22, host: $box_port" >> Vagrantfile
   echo "  config.vm.provider \"virtualbox\" do |v|" >> Vagrantfile
   echo "    v.memory = 2816" >> Vagrantfile
@@ -528,7 +544,6 @@ fi
 ################################################################################
 
 export_env_vars $OVERRIDE_ENV_VARS_PATH
-run_script_dir=$(cd $(dirname $0) && pwd)
 
 if [ "$EXPORT_ENV_VARS_ONLY" -eq 1 ]
 then
@@ -537,9 +552,7 @@ then
   # can give them a warning so that they won't be confused when they do not
   # see any of the expected env vars.
   #
-  current_dirname=`dirname "$0"`
-  if [[ "$current_dirname" != *"/bin"* ]]
-  then
+  if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     cat << EOF
 
 !!!!! WARNING !!!!!

@@ -61,6 +61,7 @@ class SignedPackages(object):
         task_configs = ctx.distro.get_task_configs(task_name)
         verify_configs = task_configs["verification"]
 
+        architecture = ctx.distro.get_architecture(conn)
         package_remote_path = os.path.join("/var/tmp/", task_configs["package"])
         public_key_remote_path = os.path.join("/var/tmp/", verify_configs["public_key_filename"])
         conn.put(dependencies[task_name]["package_path"], package_remote_path)

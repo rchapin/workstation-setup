@@ -323,13 +323,13 @@ class ITBase(unittest.TestCase, ABC):
         cls.VAGRANT_BOX_DIR = cls.VAGRANT_BOX_CONFIGS["boxes"][distro]["box_dir"]
 
         # We want to load the pydeploy configs dict for the distro and version.  The cls.DISTRO_NAME
-        # will include the window manager as well, so we need to trim that from the string to
-        # concatenate the path to the distro config yaml file.
+        # will include distro and version and we use that to concatenate the path to the distro
+        # config yaml file.
         distro_name_tokens = cls.DISTRO_NAME.split("_")
         assert (
-            len(distro_name_tokens) == 3
-        ), f"Splitting cls.DISTRO_NAME on '_' did not result in 3 tokens; cls.DISTRO_NAME={cls.DISTRO_NAME}"
-        distro_and_version_file_name = f"{distro_name_tokens[1]}_{distro_name_tokens[2]}.yaml"
+            len(distro_name_tokens) == 2
+        ), f"Splitting cls.DISTRO_NAME on '_' did not result in 2 tokens; cls.DISTRO_NAME={cls.DISTRO_NAME}"
+        distro_and_version_file_name = f"{distro_name_tokens[0]}_{distro_name_tokens[1]}.yaml"
         distro_configs_path = os.path.join(
             cls.PYDEPLOY_REPO_DIR, "distros", distro_and_version_file_name
         )

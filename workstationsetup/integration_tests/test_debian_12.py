@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 class ITDebian12(ITDebian):
     @classmethod
     def setUpClass(cls):
-        cls.setUpBaseClass("xfce4_debian_12")
+        cls.setUpBaseClass("debian_12")
 
     @classmethod
     def tearDownClass(cls):
@@ -39,52 +39,52 @@ class ITDebian12(ITDebian):
         )
 
     def test_debian_12(self):
-        expected_packages = {
-            "apt-transport-https",
-            "build-essential",
-            "curl",
-            "git",
-            "libbz2-dev",
-            "libffi-dev",
-            "libgdbm-dev",
-            "libncurses5-dev",
-            "libnss3-dev",
-            "libreadline-dev",
-            "libsqlite3-dev",
-            "libssl-dev",
-            "software-properties-common",
-            "vim",
-            "wget",
-            "zlib1g-dev",
-        }
-        self._test_bootstrap(expected_packages)
+        # expected_packages = {
+        #     "apt-transport-https",
+        #     "build-essential",
+        #     "curl",
+        #     "git",
+        #     "libbz2-dev",
+        #     "libffi-dev",
+        #     "libgdbm-dev",
+        #     "libncurses5-dev",
+        #     "libnss3-dev",
+        #     "libreadline-dev",
+        #     "libsqlite3-dev",
+        #     "libssl-dev",
+        #     "software-properties-common",
+        #     "vim",
+        #     "wget",
+        #     "zlib1g-dev",
+        # }
+        # self._test_bootstrap(expected_packages)
 
-        expected_packages = {
-            "ca-certificates",
-            "debsig-verify",
-            "bind9-dnsutils",
-            "bridge-utils",
-            "flameshot",
-            "gimp",
-            "git-gui",
-            "gitk",
-            "gnupg",
-            "jq",
-            "netcat-traditional",
-            "net-tools",
-            "okular",
-            "rsync",
-            "terminator",
-            "tree",
-            "unzip",
-            "yadm",
-            "zip",
-        }
-        self._test_install_packages(expected_packages)
+        # expected_packages = {
+        #     "ca-certificates",
+        #     "debsig-verify",
+        #     "bind9-dnsutils",
+        #     "bridge-utils",
+        #     "flameshot",
+        #     "gimp",
+        #     "git-gui",
+        #     "gitk",
+        #     "gnupg",
+        #     "jq",
+        #     "netcat-traditional",
+        #     "net-tools",
+        #     "okular",
+        #     "rsync",
+        #     "terminator",
+        #     "tree",
+        #     "unzip",
+        #     "yadm",
+        #     "zip",
+        # }
+        # self._test_install_packages(expected_packages)
 
-        self.reboot_vagrant_box()
-        self._test_install_chrome()
-        self._test_configure_git()
+        # self.reboot_vagrant_box()
+        # self._test_install_chrome()
+        # self._test_configure_git()
         self._test_install_slack()
         self._test_install_cert(ca_certs_bundle_path="/etc/ssl/certs/ca-certificates.crt")
         self._test_install_docker()

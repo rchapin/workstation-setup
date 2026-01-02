@@ -1,8 +1,10 @@
 #!/bin/bash
 
+# Source common variables/values
+. ./ws_env_vars.sh
+
 set -e
 
-PYTHON_VERSION=3.10.8
 PYTHON_URL=https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tgz
 DOWNLOADED_PATH=~/Downloads/Python-${PYTHON_VERSION}.tgz
 

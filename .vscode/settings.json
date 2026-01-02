@@ -37,4 +37,11 @@
     "workstationsetup",
     "xfce"
   ],
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    "./workstationsetup",
+    "-p",
+    "test_*.py"
+  ],
 }

@@ -197,7 +197,6 @@ export WS_SETUP_INTTEST_PYDEPLOY_CONFIGS_REPO_REFSPEC=<refspec>
 
 #### Debugging Task Execution
 
-
 Use the following sample launch config to run and debug tasks in VSCode
 ```
 {
@@ -234,6 +233,9 @@ Use the following sample launch config to run and debug tasks in VSCode
 
     The setup will also create a `pytest.ini` file at the root of the repository that VSCode will read in and set required environment variables to run the tests in the IDE.
 
+    The instances of Vagrant boxes that are created and added to the `pytest.ini` file are based on the boxes defined in the `workstationsetup/integration_tests/vagrant` directory.  This will determine the SSH port that each test box uses as well.
+
+1. Use the virtual environment setup in `/var/tmp/workstation-setup-integration-test/virtenv/`
 1. If you are working with a PyDeploy Configs branch other than `main` branch, edit the `pytest.ini` file and set the `WS_SETUP_INTTEST_PYDEPLOY_CONFIGS_REPO_REFSPEC` environment variable to the refspec for the branch that you want to use for your tests.
 1. In order to reduce the cycle time when running the integration tests to a minimum, set `WS_SETUP_INTTEST_VAGRANT_BOX_REUSE=True` in `pytest.ini`.  This will keep the vagrant test vm running between tests.
 1. There is already a `.vscode/settings.json` file in the repo with the base configs required.
@@ -246,6 +248,7 @@ Use the following sample launch config to run and debug tasks in VSCode
 > If you are also making changes to the `pydeploy` repo you will need to make sure that you push your changes to the `pydeploy` branch and pull them in the integration test directory where `pydeploy` is cloned unless you are doing a complete teardown with each run iteration while developing which is not recommended.
 
 > If you are running integration tests via VSCode with the `WS_SETUP_INTTEST_VAGRANT_BOX_REUSE=True` `pytest.ini` configuration you will need to make sure to `vagrant destroy` the test boxes before attempting to run the complete test suite via `run-tests.sh`.
+
 ### Running and Debugging Tasks from VSCode
 
 If you want to run and debug the task (not running it via an integration test) do the following:

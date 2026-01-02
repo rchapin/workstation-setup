@@ -5,7 +5,7 @@ variable "version" {
 
 locals { timestamp = regex_replace(timestamp(), "[- TZ:]", "") }
 
-source "vagrant" "xfce4_debian_12" {
+source "vagrant" "debian_12" {
   add_force    = true
   communicator = "ssh"
   provider     = "virtualbox"
@@ -14,7 +14,7 @@ source "vagrant" "xfce4_debian_12" {
 }
 
 build {
-  sources = ["source.vagrant.xfce4_debian_12"]
+  sources = ["source.vagrant.debian_12"]
 
   provisioner "file" {
     source      = "id_rsa.pub"

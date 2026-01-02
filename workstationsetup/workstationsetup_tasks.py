@@ -489,9 +489,13 @@ class WorkstationSetup(Tasks):
         """
         Installs the Slack client.
         """
+        # FIXME: get dependencies keyed by architecture
         temp_dir = TemporaryDirectory()
         dependencies = {"install-slack": Slack.get_dependencies(ctx, temp_dir)}
+        deps = {}
         for host, conn in ctx.configs.connections.items():
+            # arch = ctx.configs.di
+
             Slack.install(ctx, conn, temp_dir, dependencies)
         temp_dir.cleanup()
 
